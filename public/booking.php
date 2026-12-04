@@ -2,7 +2,6 @@
 require __DIR__ . '/../src/database.php' ; 
 require __DIR__ . '/../src/mailer.php' ;
 $pdo = getPdo() ;
-$formulas = $pdo->query('SELECT id, name FROM formulas ORDER BY id')->fetchAll() ;
 $errors = [] ;
 
 $acceptRules = $_GET['accept_rules'] ?? $_POST['accept_rules'] ?? '' ;
@@ -88,13 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['event_type'] = 'Indiquez le type d\'événement.' ;
     }
 
-    $formulaId = (int) ($_POST['formula_id'] ?? 0) ;
-    $formulaIds = array_column($formulas,'id') ;
-
-    if (!in_array($formulaId, $formulaIds, true)) {
-        $errors['formula_id'] = 'Choisissez une formule.' ;
-    }
-
     $eventDate = $_POST['event_date'] ?? '';
     $date = DateTime::createFromFormat('Y-m-d', $eventDate) ;
 
@@ -129,9 +121,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
         $insert = $pdo->prepare('
         INSERT INTO reservations
-            (reservation_number, client_type, first_name, last_name, email, phone_number, address, formula_id, prestation_duration, event_date, event_type, event_location, event_description, rules_accepted_at)
+            (reservation_number, client_type, first_name, last_name, email, phone_number, address, prestation_duration, event_date, event_type, event_location, event_description, rules_accepted_at)
         VALUES
-            (:reservation_number, :client_type, :first_name, :last_name, :email, :phone_number, :address, :formula_id, :prestation_duration, :event_date, :event_type, :event_location, :event_description, NOW())
+            (:reservation_number, :client_type, :first_name, :last_name, :email, :phone_number, :address, :prestation_duration, :event_date, :event_type, :event_location, :event_description, NOW())
         ');
 
         $insert->execute([
@@ -142,7 +134,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'email' => $email,
             'phone_number' => $phoneNumber,
             'address' => $address,
-            'formula_id' => $formulaId,
             'prestation_duration' => $prestationDuration,
             'event_date' => $eventDate,
             'event_type' => $eventType,
@@ -167,20 +158,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'autre' => "Autre",
         ];
 
-        $formulaName = "";
-        foreach ($formulas as $formula) {
-            if ($formula['id'] === $formulaId) {
-                $formulaName = $formula['name'];
-            }
-        }
-
         $recap = "Numéro de demande : " . $reservationNumber . "\n"
         . "Nom : " . $firstName . " " . $lastName . "\n"
         . "Email : " . $email . "\n"
         . "Téléphone : " . $phoneNumber . "\n"
         . "Adresse de facturation : " . $address . "\n"
         . "Vous êtes : " . $clientType . "\n"
-        . "Formule : " . $formulaName . "\n"
         . "Durée : " . $durationLabels[$prestationDuration] . "\n"
         . "Date : " . $date->format('d/m/Y') . "\n"
         . "Type d'événement : " . $eventTypeLabels[$eventType] . "\n"
@@ -308,21 +291,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <legend>Votre événement</legend>
 
             <div class="booking-field">
-            <label for="formula">Formule</label>
-            <select id="formula" name="formula_id" required>
-                <option value="">Choisissez votre formule</option>
-                <?php
-                foreach ($formulas as $formula): ?>
-                <option value="<?= htmlspecialchars($formula['id']) ?>" <?= ($formulaId ?? 0) === $formula['id'] ? 'selected' : '' ?>><?= htmlspecialchars($formula['name']) ?></option>
-                <?php endforeach; ?>
-            </select>
-            
-            <?php if (isset($errors['formula_id'])) : ?>
-                <p class="booking-error"><?= htmlspecialchars($errors['formula_id']) ?></p>
-            <?php endif; ?>
-            </div>
-
-            <div class="booking-field">
             <label for="duration">Durée de la prestation</label>
             <select id="duration" name="prestation_duration" required>
                 <option value="">Choisissez une durée</option>
@@ -346,7 +314,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
             </div>
 
-            <div class="booking-field">
+            <div class="booking-field booking-field-full">
             <label for="event-type">Type d'événement</label>
             <select id="event-type" name="event_type" required>
                 <option value="">Choisissez votre type d'événement</option>
