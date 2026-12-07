@@ -23,8 +23,7 @@
             <h2 class="h2-title">Elno, c'est quoi ?</h2>
             <p class="text">Elno est un groupe de musique composé de 2 artistes, Elliott et Nino.</p>
             <a href="#" class="btn">En savoir +</a>
-            <p class="text">Nos prestations sont sous forme de formules, il y en a 2 différentes pour l'instant.</p>
-            <a href="formules.php" class="btn">Voir les formules</a>
+            <p class="text">Nos prestations sont sous forme de duo.</p>
         </section>
 
         <section class="socials">
