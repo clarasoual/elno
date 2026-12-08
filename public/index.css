@@ -54,12 +54,55 @@
 }
 
 /* SECTIONS */
-
-.presentation, .socials, .index-CTA {
-    padding: 4rem 2rem;
-    text-align: center;
+.home-duo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 3rem;
+    align-items: center;
+    max-width: 60rem;
+    margin: 5rem auto;
+    padding: 0 1rem;
 }
 
+.home-duo-photo {
+    margin: 0 1rem 1rem 0;
+}
+
+.home-duo-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    box-shadow: 1rem 1rem 0 var(--color-secondary);
+}
+
+.home-duo-title {
+    font-family: "Ballet", cursive;
+    font-weight: 400;
+    font-size: 2.5rem;
+    color: var(--color-title);
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+}
+
+.home-duo-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0 0 1.25rem;
+}
+
+.home-duo-price {
+    color: var(--color-title);
+    font-weight: 500;
+    margin: 0 0 0.25rem;
+}
+
+.home-duo-note {
+    color: var(--color-secondary);
+    font-size: 0.75rem;
+    margin: 0 0 1.5rem;
+}
 /* RESPONSIVE */
 
 @media (max-width: 600px) {
