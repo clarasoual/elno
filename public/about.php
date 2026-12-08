@@ -14,6 +14,7 @@
     <?php require __DIR__ . "/../templates/header.php" ; ?>
     <main>
         <h1 class="about-h1">Qui sommes-nous ?</h1>
+        <p class="about-intro">Deux musiciens, deux parcours, une même envie, faire de vos événements des moments qui résonnent.</p>
 
         <section class="about-member">
 
@@ -32,6 +33,8 @@
                 <p class="about-text">Guitariste, bassiste, compositeur et interprète, Nino est baigné depuis toujours dans la musique. Fort de ses plus de 15 années de pratique, il explore de nombreux genres musicaux en passant par le rock, le jazz, la pop et le métal et enrichit son vocabulaire artistique. Il saura retranscrire en musique la sensibilité et l'énergie dont vous aurez besoin pour vos événements au sein d'Elno.</p>
             </div>
         </section>
+
+        <div class="about-separator" aria-hidden="true">♪</div>
 
         <section class="about-member about-member-reverse">
 

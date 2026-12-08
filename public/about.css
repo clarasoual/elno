@@ -1,0 +1,146 @@
+.about-h1 {
+    font-family: "Ballet", cursive;
+    font-weight: 400;
+    font-size: 3rem;
+    color: var(--color-title);
+    text-align: center;
+    margin: 3rem auto;
+}
+
+.about-member {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 3rem;
+    align-items: center;
+    max-width: 60rem;
+    margin: 0 auto 5rem;
+    padding: 0 1rem;
+}
+
+.about-member-reverse {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.about-member-reverse .about-photo {
+    order: 2;
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: relative;
+    box-shadow: 1rem 1rem 0 var(--color-secondary);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.about-photo {
+    position: relative;
+    margin: 0 1rem 0;
+}
+
+.about-name {
+    font-family: "Ballet", cursive;
+    font-weight: 400;
+    font-size: 2.5rem;
+    color: var(--color-title);
+    line-height: 1.2;
+    margin: 0;
+}
+
+.about-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.about-tags li {
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.6rem;
+}
+
+.about-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.about-cta {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 5rem;
+}
+
+.about-intro {
+    text-align: center;
+    max-width: 35rem;
+    margin: -1.5rem auto 4rem;
+    padding: 0 1rem;
+    color: var(--color-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.about-separator {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 15rem;
+    margin: 0 auto 5rem;
+    color: var(--color-secondary);
+}
+
+.about-separator::before,
+.about-separator::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--color-secondary);
+}
+
+.about-duo {
+    background-color: #ede0bc;
+    padding: 4rem 0 1rem;
+}
+
+@media(max-width: 700px) {
+    .about-member,
+    .about-member-reverse {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+        margin-bottom: 3rem;
+        padding: 0 1.5rem;
+    }
+
+    .about-member-reverse .about-photo {
+        order: 0;
+    }
+
+    .about-photo {
+        max-width: 20rem;
+        margin: 0 auto 1rem;
+    }
+
+    .about-h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-content {
+        text-align: center;
+    }
+
+    .about-tags {
+        justify-content: center;
+    }
+
+    .about-text {
+        text-align: justify;
+        hyphens: auto;
+    }
+    
+}
