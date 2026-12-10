@@ -352,7 +352,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
             </div>
         </fieldset>
-
+        <p class="booking-privacy">Vos informations servent uniquement à traiter votre demande de réservation. Pour en savoir plus, consultez notre <a href="confidentialite.php">politique de confidentialité</a>.</p>
         <button type="submit" class="btn booking-submit">Envoyer votre demande</button>
     </form>
     <?php endif; ?>
