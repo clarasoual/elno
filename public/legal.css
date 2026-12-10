@@ -1,0 +1,31 @@
+.legal-h1 {
+    font-family: "Ballet", cursive;
+    font-weight: 400;
+    font-size: 3rem;
+    color: var(--color-title);
+    text-align: center;
+    margin: 3rem auto;
+}
+
+.legal-section {
+    max-width: 40rem;
+    margin: 0 auto 2rem;
+    padding: 0 1.5rem;
+}
+
+.legal-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-title);
+    margin: 0 0 0.5rem;
+}
+
+.legal-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.legal-text a {
+    color: var(--color-title);
+}
